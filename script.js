@@ -206,6 +206,7 @@ function buildMessage() {
     ];
     if (addons) parts.push(`Add-ons: ${addons}`);
     if (F.date.value) parts.push(`Preferred day: ${formatDate(F.date.value)}`);
+    parts.push(`Preferred time: ${F.time.value || "Any time"}`);
     if (estimate) parts.push(`Website estimate: ${estimate.headline}`);
     const note = F.message.value.trim();
     if (note) parts.push("", note);

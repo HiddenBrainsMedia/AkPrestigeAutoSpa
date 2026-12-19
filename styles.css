@@ -351,6 +351,7 @@ button { font: inherit; }
 
 .booking-hours { margin-top: 16px; color: #5f5d57; font-size: .85rem; font-weight: 600; }
 .label-hint { color: #8b897f; font-weight: 500; }
+.field-note { margin-top: 6px; color: #8b897f; font-size: .76rem; }
 .booking-form { padding: 38px; border-radius: var(--radius); background: var(--white); box-shadow: 0 25px 60px rgba(0,0,0,.08); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .booking-form label { display: block; margin: 16px 0 7px; font-size: .82rem; font-weight: 700; color: #26251f; }

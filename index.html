@@ -642,11 +642,32 @@
                 <label><input type="checkbox" name="addon" value="Mold & mildew treatment"> Mold &amp; mildew treatment <em>from +$75</em></label>
             </fieldset>
 
-            <label for="date">Preferred day <span class="label-hint">(Mon–Fri, 8am–6pm)</span></label>
-            <input type="date" id="date" name="date">
+            <div class="form-row">
+                <div>
+                    <label for="date">Preferred day <span class="label-hint">(Mon–Fri)</span></label>
+                    <input type="date" id="date" name="date">
+                </div>
+                <div>
+                    <label for="time">Preferred time <span class="label-hint">(8am–6pm)</span></label>
+                    <select id="time" name="time">
+                        <option value="">Any time</option>
+                        <option>8:00 AM</option>
+                        <option>9:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>1:00 PM</option>
+                        <option>2:00 PM</option>
+                        <option>3:00 PM</option>
+                        <option>4:00 PM</option>
+                        <option>5:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            <p class="field-note">Longer details (2 to 4 hours) may need an earlier start. We'll confirm the exact time with you.</p>
 
             <label for="message">Anything else we should know?</label>
-            <textarea id="message" name="message" rows="3" placeholder="Condition of the vehicle, best time to come, gate codes..."></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="Condition of the vehicle, where it's parked, gate codes..."></textarea>
 
             <p class="form-error" id="formError" role="alert"></p>
             <button type="submit" class="button button-gold form-button">Text My Booking Request</button>
