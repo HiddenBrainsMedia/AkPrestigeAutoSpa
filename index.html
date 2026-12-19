@@ -81,7 +81,7 @@
             <ul class="hero-points reveal">
                 <li>We come to you</li>
                 <li>Upfront pricing</li>
-                <li>Book by text</li>
+                <li>Book online in a minute</li>
             </ul>
         </div>
     </section>
@@ -107,8 +107,8 @@
             </div>
             <div class="step reveal">
                 <span class="step-number">02</span>
-                <h3>Send Us a Text</h3>
-                <p>Our booking form writes the text for you. We'll reply to confirm the day, time and final price.</p>
+                <h3>Send Your Request</h3>
+                <p>Fill out the booking form and it comes straight to us. We'll text you back to confirm the day, time and final price.</p>
             </div>
             <div class="step reveal">
                 <span class="step-number">03</span>
@@ -508,7 +508,7 @@
             </details>
             <details class="reveal">
                 <summary>How do I book?</summary>
-                <p>Fill out the <a href="#book">booking form</a>. It writes a text message to us with all your details, and you just hit send. You can also call or text (530) 247-5012 directly. We'll reply to confirm the day, time and final price.</p>
+                <p>Fill out the <a href="#book">booking form</a>. Your request comes straight to us with all your details. You can also call or text (530) 247-5012 directly. We'll reply to confirm the day, time and final price.</p>
             </details>
             <details class="reveal">
                 <summary>Do I need to provide anything?</summary>
@@ -547,7 +547,7 @@
         <div class="booking-copy reveal">
             <p class="eyebrow">BOOK YOUR DETAIL</p>
             <h2>Let's Get Your Vehicle Looking Its Best.</h2>
-            <p>Fill this out and tap send. Your phone opens a text to us with everything filled in. We'll reply to confirm your appointment.</p>
+            <p>Fill this out and hit send. Your request comes straight to us, and we'll text you back to confirm your appointment.</p>
 
             <div class="estimate" id="estimate" aria-live="polite">
                 <p class="estimate-label">YOUR ESTIMATE</p>
@@ -574,6 +574,9 @@
                     <input type="tel" id="phone" name="phone" autocomplete="tel" required>
                 </div>
             </div>
+
+            <!-- Hidden trap for spam robots: real people never see or fill this -->
+            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <label for="vehicle">Vehicle year, make and model *</label>
             <input type="text" id="vehicle" name="vehicle" placeholder="Example: 2022 Ford F-150" required>
@@ -670,7 +673,7 @@
             <textarea id="message" name="message" rows="3" placeholder="Condition of the vehicle, where it's parked, gate codes..."></textarea>
 
             <p class="form-error" id="formError" role="alert"></p>
-            <button type="submit" class="button button-gold form-button">Text My Booking Request</button>
+            <button type="submit" class="button button-gold form-button">Send My Booking Request</button>
             <p class="form-note">This sends a request, not a confirmed booking. We'll text back to confirm availability and the final price.</p>
         </form>
     </section>
@@ -710,11 +713,23 @@
     <a href="#book" class="mobile-bar-gold">Book</a>
 </div>
 
-<!-- Shown on computers (they can't send texts) after the form is filled in -->
-<div class="dialog-backdrop" id="textDialog" hidden>
+<!-- Shown after a request is emailed successfully -->
+<div class="dialog-backdrop" id="successDialog" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <p class="success-check" aria-hidden="true">&#10003;</p>
+        <h3 id="successTitle">Request sent!</h3>
+        <p>Thank you! We got your booking request and will text you at <strong id="successPhone"></strong> to confirm the day, time and final price.</p>
+        <div class="dialog-actions">
+            <button type="button" class="button button-gold" id="successClose">Done</button>
+            <a href="#" class="button button-outline-dark" id="successText">Text Us Too</a>
+        </div>
+    </div>
+</div>
+
+<!-- Shown on computers (they can't send texts) after the form is filled in --><div class="dialog-backdrop" id="textDialog" hidden>
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-        <h3 id="dialogTitle">Almost done: send us this text</h3>
-        <p>Computers can't send text messages, so copy this and text it to <strong>(530) 247-5012</strong> from your phone (or call us).</p>
+        <h3 id="dialogTitle">We couldn't send it automatically</h3>
+        <p>Something blocked the request. Please copy this and text it to <strong>(530) 247-5012</strong>, email it to us, or give us a call.</p>
         <textarea id="dialogMessage" rows="9" readonly></textarea>
         <div class="dialog-actions">
             <button type="button" class="button button-gold" id="copyButton">Copy Message</button>

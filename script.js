@@ -247,23 +247,90 @@ function canText() {
     return /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 
-form.addEventListener("submit", event => {
+function smsLink(message) {
+    // "?&body=" works on both iPhone and Android
+    return `sms:${PHONE}?&body=${encodeURIComponent(message)}`;
+}
+
+// Emails the request to the business through FormSubmit (free form-to-email service).
+async function emailRequest(message) {
+    const size = F.vehicleType.value === "" ? "" : SIZE_NAMES[Number(F.vehicleType.value)];
+    const estimate = getEstimate();
+    const data = {
+        _subject: `New booking request: ${F.name.value.trim()} - ${F.service.value}`,
+        _template: "table",
+        _captcha: "false",
+        "Name": F.name.value.trim(),
+        "Phone": F.phone.value.trim(),
+        "Vehicle": `${F.vehicle.value.trim()} (${size})`,
+        "Location": F.town.value,
+        "Service": F.service.value,
+        "Add-ons": chosenAddons().map(a => a.name).join(", ") || "None",
+        "Preferred day": F.date.value ? formatDate(F.date.value) : "Not chosen",
+        "Preferred time": F.time.value || "Any time",
+        "Website estimate": estimate ? estimate.headline : "",
+        "Notes": F.message.value.trim() || "None",
+        "Full message": message,
+        _honey: F._honey.value,
+    };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+        const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(data),
+            signal: controller.signal,
+        });
+        const result = await response.json().catch(() => ({}));
+        return response.ok && String(result.success) === "true";
+    } catch {
+        return false;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+const submitButton = $(".form-button");
+form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!validate()) return;
     const message = buildMessage();
-    if (canText()) {
-        // "?&body=" works on both iPhone and Android
-        window.location.href = `sms:${PHONE}?&body=${encodeURIComponent(message)}`;
+    const phone = F.phone.value.trim();
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending…";
+    const sent = await emailRequest(message);
+    submitButton.disabled = false;
+    submitButton.textContent = "Send My Booking Request";
+
+    if (sent) {
+        openSuccess(phone, message);
+        form.reset();
+        updateEstimate();
+    } else if (canText()) {
+        // Email didn't go through: fall back to a text message
+        window.location.href = smsLink(message);
     } else {
         openDialog(message);
     }
 });
 
-// ---------- Computer dialog: copy the text ----------
+// ---------- Dialogs ----------
 const dialog = $("#textDialog");
 const dialogMessage = $("#dialogMessage");
+const successDialog = $("#successDialog");
 let lastFocus = null;
 
+function openSuccess(phone, message) {
+    lastFocus = document.activeElement;
+    $("#successPhone").textContent = phone;
+    const textToo = $("#successText");
+    textToo.href = smsLink(message);
+    textToo.hidden = !canText();
+    successDialog.hidden = false;
+    $("#successClose").focus();
+}
 function openDialog(message) {
     lastFocus = document.activeElement;
     dialogMessage.value = message;
@@ -273,12 +340,14 @@ function openDialog(message) {
     $("#copyButton").focus();
 }
 function closeDialog() {
-    if (dialog.hidden) return;
+    if (dialog.hidden && successDialog.hidden) return;
     dialog.hidden = true;
+    successDialog.hidden = true;
     lastFocus?.focus();
 }
 $("#dialogClose").addEventListener("click", closeDialog);
-dialog.addEventListener("click", e => { if (e.target === dialog) closeDialog(); });
+$("#successClose").addEventListener("click", closeDialog);
+[dialog, successDialog].forEach(d => d.addEventListener("click", e => { if (e.target === d) closeDialog(); }));
 $("#copyButton").addEventListener("click", async () => {
     try {
         await navigator.clipboard.writeText(dialogMessage.value);
