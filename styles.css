@@ -220,8 +220,18 @@ button { font: inherit; }
 
 /* ---------- Add-ons ---------- */
 .addons-section { background: var(--ink); }
-.addon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
-.addon-card { padding: 30px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: #131516; }
+.addon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+.addon-card { position: relative; padding: 30px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: #131516; }
+.addon-card.enhancements { max-width: 1200px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 40px; }
+.addon-card.enhancements h3 { margin: 0; }
+.addon-card.enhancements .price-list { flex: 1; display: flex; flex-wrap: wrap; gap: 0 40px; }
+.addon-card.enhancements .price-list li { flex: 1; min-width: 220px; }
+.level-list { list-style: none; }
+.level-list li { padding: 12px 0; border-bottom: 1px dashed #2c2e2d; }
+.level-list li:last-child { border-bottom: 0; }
+.level-list div { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: .92rem; }
+.level-list strong { color: var(--gold-light); white-space: nowrap; }
+.level-list p { margin-top: 3px; color: var(--muted); font-size: .85rem; line-height: 1.55; }
 .addon-card h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 14px; }
 .price-list { list-style: none; }
 .price-list li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #2c2e2d; font-size: .9rem; color: #d8d5ce; }
